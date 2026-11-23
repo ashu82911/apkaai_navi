@@ -1,0 +1,4 @@
+node_modules/
+.env
+send_log.csv
+optout.csv

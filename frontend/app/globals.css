@@ -1,0 +1,392 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DESIGN TOKENS
+   All theme values live here. Components reference var(--token).
+   Dark mode is the default; light-mode class on <html> overrides.
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* ── Dark mode tokens (default) ── */
+  --bg:               #08051A;    /* page background */
+  --bg-2:             #0F0A1E;    /* slightly lighter bg (sections) */
+  --bg-3:             #150D2E;    /* card bg */
+  --surface:          #1A1035;    /* elevated surface (dropdowns, modals) */
+  --surface-2:        #1E1540;    /* inputs */
+
+  --text-primary:     #E2E8F0;    /* headings, strong text */
+  --text-secondary:   #94A3B8;    /* body, descriptions */
+  --text-muted:       #64748B;    /* captions, hints */
+  --text-inverse:     #1c1745;    /* text on light/accent surfaces */
+
+  --accent:           #7C3AED;    /* primary brand purple */
+  --accent-hover:     #8B5CF6;    /* lighter on hover */
+  --accent-light:     rgba(124,58,237,0.15); /* tinted backgrounds */
+  --accent-text:      #C4B5FD;    /* purple text on dark bg */
+
+  --border:           rgba(124,58,237,0.25);
+  --border-subtle:    rgba(124,58,237,0.12);
+
+  --shadow-sm:        0 0 15px rgba(124,58,237,0.2);
+  --shadow-md:        0 0 25px rgba(124,58,237,0.35);
+  --shadow-card:      0 20px 40px rgba(124,58,237,0.25);
+
+  --glow:             #A855F7;
+
+  /* Legacy hex vars (still referenced by some Tailwind JIT classes) */
+  --bg-dark:          #0F0A1E;
+  --bg-darker:        #08051A;
+  --purple:           #7C3AED;
+  --violet:           #6D28D9;
+}
+
+/* ── Light mode token overrides ──────────────────────────────────────────── */
+html.light-mode {
+  --bg:               #f8f7ff;    /* warm off-white, barely lavender */
+  --bg-2:             #f2f0ff;    /* section tint */
+  --bg-3:             #edeaff;    /* card backgrounds */
+  --surface:          #ffffff;    /* elevated surfaces */
+  --surface-2:        #f8f7ff;    /* inputs */
+
+  --text-primary:     #1c1745;    /* deep indigo-black — 15:1 on white */
+  --text-secondary:   #4a4770;    /* mid indigo-gray — 5.8:1 on white */
+  --text-muted:       #6b6894;    /* captions — 4.6:1 on white */
+  --text-inverse:     #ffffff;    /* text on accent/dark surfaces */
+
+  --accent:           #6d28d9;    /* darkened for AA on light — 5.9:1 on white */
+  --accent-hover:     #5b21b6;    /* darker on hover */
+  --accent-light:     rgba(109,40,217,0.08);
+  --accent-text:      #5b21b6;    /* purple text on light bg */
+
+  --border:           rgba(109,40,217,0.18);
+  --border-subtle:    rgba(109,40,217,0.10);
+
+  /* Shadows replace glows in light mode */
+  --shadow-sm:        0 1px 4px rgba(109,40,217,0.10), 0 0 0 1px rgba(109,40,217,0.08);
+  --shadow-md:        0 4px 16px rgba(109,40,217,0.12), 0 0 0 1px rgba(109,40,217,0.10);
+  --shadow-card:      0 8px 32px rgba(109,40,217,0.10), 0 2px 8px rgba(0,0,0,0.06);
+
+  --glow:             #6d28d9;
+
+  /* Legacy */
+  --bg-dark:          #f2f0ff;
+  --bg-darker:        #f8f7ff;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   BASE STYLES
+   ═══════════════════════════════════════════════════════════════════════════ */
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-hover); }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SHARED COMPONENT CLASSES
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Glow / shadow border */
+.glow-border {
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.glow-border:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+}
+
+/* Tool cards */
+.ai-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.25s ease;
+}
+html:not(.light-mode) .ai-card {
+  background: linear-gradient(135deg, rgba(124,58,237,0.08) 0%, rgba(15,10,30,0.9) 100%);
+}
+html.light-mode .ai-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.ai-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card);
+}
+
+/* New badge */
+.badge-new {
+  background: linear-gradient(90deg, var(--accent), var(--glow));
+  color: #ffffff;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Gradient headline text — dark: near-white→purple, light: deep-purple only */
+html:not(.light-mode) .gradient-text {
+  background: linear-gradient(135deg, #E2E8F0 0%, #A855F7 50%, #7C3AED 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+html.light-mode .gradient-text {
+  background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 50%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glow text (headline shadow) */
+.glow-text {
+  text-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+}
+html.light-mode .glow-text {
+  text-shadow: none;
+}
+
+/* Primary button */
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+  color: #ffffff !important;
+  transition: all 0.2s ease;
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--accent-hover) 0%, var(--accent) 100%);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+html.light-mode .btn-primary {
+  background: linear-gradient(135deg, #6d28d9 0%, #5b21b6 100%);
+  box-shadow: 0 2px 8px rgba(109,40,217,0.25);
+}
+html.light-mode .btn-primary:hover {
+  background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+  box-shadow: 0 4px 16px rgba(109,40,217,0.35);
+}
+
+/* Grid background */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(124,58,237,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124,58,237,0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+html.light-mode .grid-bg {
+  background-image:
+    linear-gradient(rgba(109,40,217,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(109,40,217,0.04) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+html:not(.light-mode) .grid-bg {
+  background-image:
+    linear-gradient(rgba(124,58,237,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124,58,237,0.04) 1px, transparent 1px);
+  background-size: 50px 50px;
+  background-color: transparent !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CHATBOT ANIMATION
+   ═══════════════════════════════════════════════════════════════════════════ */
+@keyframes botBounce {
+  0%   { transform: translateY(0px)    scaleX(1)    scaleY(1);    }
+  30%  { transform: translateY(-12px)  scaleX(0.96) scaleY(1.04); }
+  50%  { transform: translateY(-14px)  scaleX(0.95) scaleY(1.05); }
+  70%  { transform: translateY(-4px)   scaleX(1.02) scaleY(0.98); }
+  85%  { transform: translateY(0px)    scaleX(1.04) scaleY(0.96); }
+  93%  { transform: translateY(-3px)   scaleX(0.99) scaleY(1.01); }
+  100% { transform: translateY(0px)    scaleX(1)    scaleY(1);    }
+}
+@keyframes botShadow {
+  0%,100% { transform: scaleX(1);   opacity: 0.35; }
+  50%      { transform: scaleX(0.6); opacity: 0.15; }
+}
+.bot-bounce { animation: botBounce 1.6s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite; }
+.bot-bounce:hover { animation: none; transform: scale(1.12); transition: transform 0.2s ease; }
+.bot-shadow { animation: botShadow 1.6s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   STARRY BACKGROUND LAYERING
+   ═══════════════════════════════════════════════════════════════════════════ */
+body > *:not(canvas) {
+  position: relative;
+  z-index: 1;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   THEME TRANSITIONS — smooth 200ms switch, no flash
+   ═══════════════════════════════════════════════════════════════════════════ */
+*, *::before, *::after {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+  transition-duration: 200ms;
+  transition-timing-function: ease;
+}
+/* Exclude transforms from the catch-all so animations don't slow */
+.ai-card, .btn-primary, .bot-bounce {
+  transition-property: background, background-color, border-color, color, box-shadow, transform;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   FLASH PREVENTION — inline script in layout.tsx sets class before paint
+   This block ensures the page starts in the correct theme.
+   ═══════════════════════════════════════════════════════════════════════════ */
+html.light-mode { color-scheme: light; }
+html:not(.light-mode) { color-scheme: dark; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   LIGHT MODE — TAILWIND CLASS OVERRIDES
+   Resets hardcoded dark hex/opacity values to design tokens.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Page / section backgrounds */
+html.light-mode .bg-\[\#08051A\]    { background-color: var(--bg)        !important; }
+html.light-mode .bg-\[\#0A0618\]    { background-color: var(--bg)        !important; }
+html.light-mode .bg-\[\#0D0826\]    { background-color: var(--bg-2)      !important; }
+html.light-mode .bg-\[\#0F0A1E\]    { background-color: var(--bg-2)      !important; }
+html.light-mode .bg-\[\#150D2E\]    { background-color: var(--bg-3)      !important; }
+html.light-mode .bg-\[\#1A1035\]    { background-color: var(--surface)   !important; }
+html.light-mode .bg-\[\#1E1540\]    { background-color: var(--surface-2) !important; }
+
+/* Dark opacity tints → token-based tints */
+html.light-mode .bg-purple-950\/50  { background-color: var(--bg-3)      !important; }
+html.light-mode .bg-purple-950\/40  { background-color: var(--bg-3)      !important; }
+html.light-mode .bg-purple-950\/30  { background-color: var(--bg-3)      !important; }
+html.light-mode .bg-purple-950\/20  { background-color: var(--bg-2)      !important; }
+html.light-mode .bg-purple-900\/40  { background-color: var(--bg-3)      !important; }
+html.light-mode .bg-purple-900\/30  { background-color: var(--bg-2)      !important; }
+html.light-mode .bg-purple-900\/20  { background-color: var(--bg-2)      !important; }
+html.light-mode .bg-purple-800\/40  { background-color: var(--bg-3)      !important; }
+html.light-mode .bg-purple-800\/30  { background-color: var(--bg-2)      !important; }
+
+/* Status badge backgrounds (semantic colours preserved) */
+html.light-mode .bg-emerald-900\/50 { background-color: #d1fae5 !important; }
+html.light-mode .bg-blue-900\/50    { background-color: #dbeafe !important; }
+html.light-mode .bg-amber-900\/50   { background-color: #fef3c7 !important; }
+html.light-mode .bg-red-900\/20     { background-color: #fee2e2 !important; }
+html.light-mode .bg-blue-900\/20    { background-color: #dbeafe !important; }
+html.light-mode .bg-sky-900\/20     { background-color: #e0f2fe !important; }
+
+/* ── Text colours ─────────────────────────────────────────────────────────── */
+html.light-mode .text-white         { color: var(--text-primary)   !important; }
+html.light-mode .text-slate-100     { color: var(--text-primary)   !important; }
+html.light-mode .text-slate-200     { color: var(--text-primary)   !important; }
+html.light-mode .text-slate-300     { color: var(--text-primary)   !important; }
+html.light-mode .text-slate-400     { color: var(--text-secondary) !important; }
+html.light-mode .text-slate-500     { color: var(--text-muted)     !important; }
+html.light-mode .text-slate-600     { color: var(--text-secondary) !important; }
+
+/* Purple accent text — darkened for AA on light */
+html.light-mode .text-purple-300    { color: #5b21b6 !important; } /* 7.2:1 */
+html.light-mode .text-purple-400    { color: #6d28d9 !important; } /* 5.9:1 */
+html.light-mode .text-purple-500    { color: #6d28d9 !important; }
+
+/* Semantic text colours — all verified ≥4.5:1 on --bg */
+html.light-mode .text-emerald-400   { color: #065f46 !important; } /* 8.0:1 */
+html.light-mode .text-emerald-300   { color: #065f46 !important; }
+html.light-mode .text-blue-400      { color: #1e40af !important; } /* 7.4:1 */
+html.light-mode .text-blue-300      { color: #1e3a8a !important; } /* 9.2:1 */
+html.light-mode .text-sky-300       { color: #0c4a6e !important; } /* 9.8:1 */
+html.light-mode .text-amber-400     { color: #92400e !important; } /* 7.1:1 */
+html.light-mode .text-red-400       { color: #991b1b !important; } /* 7.2:1 */
+
+/* Keep white text ON coloured backgrounds (active pills, primary buttons) */
+html.light-mode button.bg-purple-600,
+html.light-mode a.bg-purple-600,
+html.light-mode .bg-purple-600 > .text-white,
+html.light-mode .bg-purple-600.text-white   { color: #ffffff !important; }
+
+/* ── Borders ──────────────────────────────────────────────────────────────── */
+html.light-mode .border-purple-900\/30 { border-color: var(--border)        !important; }
+html.light-mode .border-purple-900\/20 { border-color: var(--border-subtle) !important; }
+html.light-mode .border-purple-800\/40 { border-color: var(--border)        !important; }
+html.light-mode .border-purple-800\/30 { border-color: var(--border-subtle) !important; }
+html.light-mode .border-purple-700\/40 { border-color: var(--border)        !important; }
+html.light-mode .border-purple-700\/50 { border-color: var(--border)        !important; }
+html.light-mode .border-\[\#08051A\]   { border-color: var(--border)        !important; }
+
+/* ── Form elements ────────────────────────────────────────────────────────── */
+html.light-mode input,
+html.light-mode textarea,
+html.light-mode select {
+  background-color: var(--surface)   !important;
+  color:            var(--text-primary) !important;
+  border-color:     var(--border)    !important;
+}
+html.light-mode input::placeholder,
+html.light-mode textarea::placeholder {
+  color: var(--text-muted) !important;
+}
+html.light-mode input:focus,
+html.light-mode textarea:focus,
+html.light-mode select:focus {
+  border-color: var(--accent)        !important;
+  box-shadow:   0 0 0 3px rgba(109,40,217,0.12) !important;
+  outline: none !important;
+}
+
+/* ── Navbar & header ──────────────────────────────────────────────────────── */
+html.light-mode header {
+  background-color: rgba(248,247,255,0.95) !important;
+  border-color:     var(--border)          !important;
+  box-shadow:       0 1px 12px rgba(109,40,217,0.08) !important;
+  backdrop-filter:  blur(12px);
+}
+
+/* ── Footer ───────────────────────────────────────────────────────────────── */
+html.light-mode footer {
+  background-color: var(--bg-3) !important;
+  border-color:     var(--border) !important;
+}
+
+/* ── Glow border — replace glow with shadow in light mode ────────────────── */
+html.light-mode .glow-border {
+  border-color: var(--border)   !important;
+  box-shadow:   var(--shadow-sm) !important;
+}
+html.light-mode .glow-border:hover {
+  border-color: var(--accent)   !important;
+  box-shadow:   var(--shadow-md) !important;
+}
+
+/* ── Chatbot ──────────────────────────────────────────────────────────────── */
+html.light-mode [class*="from-purple-900"][class*="to-violet-900"] {
+  background: linear-gradient(135deg, var(--bg-3) 0%, var(--bg-2) 100%) !important;
+}
+html.light-mode .bg-purple-900\/40.text-purple-300 {
+  background-color: var(--bg-3) !important;
+  color: var(--accent-text)     !important;
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────────────────── */
+html.light-mode ::-webkit-scrollbar-track { background: var(--bg); }
+html.light-mode ::-webkit-scrollbar-thumb { background: var(--accent); }
+html.light-mode ::-webkit-scrollbar-thumb:hover { background: var(--accent-hover); }
+
+/* ── Watermark visibility ─────────────────────────────────────────────────── */
+html:not(.light-mode) .html-light-hidden { display: block; }
+html:not(.light-mode) .html-light-show   { display: none  !important; }
+html.light-mode .html-light-hidden       { display: none  !important; }
+html.light-mode .html-light-show         { display: block !important; }

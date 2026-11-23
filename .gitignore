@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js
+frontend/.next/
+frontend/out/
+
+# Build outputs
+dist/
+build/
+
+# Environment — NEVER commit these
+.env
+.env.local
+.env.production
+.env.*
+backend/.env
+frontend/.env
+frontend/.env.local
+
+# AWS / secrets
+deploy/s3-cloudfront-config.txt
+*.pem
+*.key
+
+# Local deploy temp files (C:\Temp artifacts etc.)
+*.b64
+*.bat
+.local_backup/
+
+# Logs
+*.log
+npm-debug.log*
+pm2.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# TypeScript
+*.tsbuildinfo
