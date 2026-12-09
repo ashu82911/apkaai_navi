@@ -21,6 +21,7 @@ const navLinks = [
   { label: '📅 Book Demo', href: '/demo' },
   { label: '⚡ Lambda',    href: '/lambda' },
   { label: '🧠 SageMaker', href: '/sagemaker' },
+  { label: '📋 Answer Sheet', href: '/answer-sheet-platform' },
 ]
 
 // ── Auth helpers ───────────────────────────────────────────────────────────────
